@@ -1,56 +1,102 @@
 # Geranium Frequency 52 · v0.3.1
 
-[Télécharger le VST3 et l’Audio Unit pour Mac Apple Silicon](dist/Geranium-Frequency-52-0.3.1-macOS.zip?raw=1)
+Geranium Frequency 52 atténue les résonances qui ressortent du spectre d’une voix, d’un instrument ou d’un mix. Le plugin suit les pics persistants et relâche la correction quand ils disparaissent. Il s’utilise en insert sur une piste mono ou stéréo, un bus ou la sortie principale.
 
-![Interface de Geranium Frequency 52](Geranium.png)
+**Mac Apple Silicon** · [Télécharger le VST3](https://github.com/CedricLawde/Geranium-Frequency-52/releases/download/v0.3.1/Geranium-Frequency-52-0.3.1-VST3-macOS.zip) · [Télécharger l’Audio Unit](https://github.com/CedricLawde/Geranium-Frequency-52/releases/download/v0.3.1/Geranium-Frequency-52-0.3.1-AU-macOS.zip) · [Voir la release](https://github.com/CedricLawde/Geranium-Frequency-52/releases/tag/v0.3.1)
 
-## Installation
+![Interface de Geranium Frequency 52 avec le preset Lead Vocal](Geranium.png)
 
-Effet mono ou stéréo pour macOS Apple Silicon. Les deux formats partagent le même moteur. Pour une installation locale, copier le paquet .vst3 dans ~/Library/Audio/Plug-Ins/VST3 ou le paquet .component dans ~/Library/Audio/Plug-Ins/Components, puis relancer le logiciel audio. Les paquets sont signés localement et sans notarisation.
+## 1. Installer le plugin
 
-## Routage
+1. Choisis le format pris en charge par ton logiciel audio (DAW). Pour Logic Pro, choisis **AU**. Si ton DAW accepte les deux formats, un seul suffit.
+2. Décompresse le ZIP. Dans le Finder, appuie sur **⌘ ⇧ G** et colle le chemin correspondant ci-dessous.
+3. Copie le paquet entier dans le dossier. Si tu mets à jour le plugin, ferme d’abord le DAW.
+4. Relance le DAW et cherche **Geranium → Geranium Frequency 52** dans les effets audio. Si nécessaire, relance l’analyse des plugins. Ouvre **About** pour vérifier la version et le format chargé.
 
-- **Stereo** est le mode par défaut. À 100 % de Stereo Link, chaque fréquence reçoit la même réduction des deux côtés, selon la plus forte détection. À 0 %, les canaux sont indépendants. Les positions intermédiaires interpolent les réductions en dB.
-- **Dual Mono** traite gauche et droite indépendamment. Il équivaut à Stereo à 0 % tout en conservant la valeur du lien pour le retour en Stereo.
-- **Mid/Side** applique deux détecteurs indépendants à la somme et à la différence. Les sessions de la version 0.1.0 rappellent ce mode. Les changements du détecteur peuvent modifier le rendu de ces sessions.
-- **Mono** calcule (G + D)/2 et duplique le résultat sur les deux sorties. Cette sommation reste active à Mix zéro. Des éléments en opposition de phase peuvent disparaître. Une piste à une seule entrée utilise automatiquement le moteur mono.
+| Format | Paquet à copier | Dossier de destination |
+| --- | --- | --- |
+| VST3 | `Geranium Frequency 52.vst3` | `~/Library/Audio/Plug-Ins/VST3/` |
+| Audio Unit | `Geranium Frequency 52.component` | `~/Library/Audio/Plug-Ins/Components/` |
 
-Lors du changement de mode, la correction s’efface puis revient progressivement après remplissage des fenêtres. Le profil Learn est partagé entre modes. Choisir le mode avant l’apprentissage. Le détecteur privilégie les pics persistants et réduit son action sous 1,21 kHz pour protéger les fondamentales graves.
+Les deux formats utilisent le même moteur. Les binaires sont signés localement et non notariés par Apple. macOS peut en bloquer le chargement. Les liens de téléchargement nécessitent un compte ayant accès au dépôt privé.
 
-## Première écoute
+## 2. Régler une voix pas à pas
 
-1. Sur une voix, activer Delta pour écouter la partie retirée avant Mix. Si des notes entières disparaissent, monter Threshold ou réduire Depth. Désactiver Delta pour écouter le résultat.
-2. Attack et Release règlent les durées de réaction et de retour en millisecondes. Transient protège les attaques détectées par la hausse d’énergie spectrale. Harmonics protège les multiples d’une fondamentale estimée. Presence accentue la détection autour de 3,4 kHz et la réduit ailleurs.
-3. Mid et Side règlent séparément la réduction au centre et sur les côtés. Mix dose le signal traité. La latence déclarée de 2048 échantillons vaut 42,7 ms à 48 kHz.
-4. Activer Learn pendant 5 à 10 secondes sur une référence passant dans cette instance, puis le désactiver. Reference protège les pics récurrents appris. À 0 %, le profil est ignoré. Une nouvelle capture actualise progressivement le profil précédent. Utiliser une instance neuve pour repartir de zéro. Garder la même fréquence d’échantillonnage. La session mémorise le profil.
+1. **Trouve le passage gênant.** Mets en boucle quelques secondes contenant une syllabe agressive et une phrase plus douce. Insère le plugin sur la piste.
+2. **Choisis un point de départ.** Clique sur le nom du preset en haut, puis sur **Vocals → Lead Vocal**. Sur une piste stéréo, garde **Stereo Link** à 100 % pour commencer.
+3. **Écoute ce qui disparaît.** Active **Delta**. Tu entends la partie retirée avant le dosage de Mix. Si tu entends distinctement toute la mélodie, relève **Threshold** pour ne cibler que les pics les plus marqués.
+4. **Dose la correction.** Désactive **Delta**, puis augmente doucement **Depth** jusqu’à ce que la syllabe s’intègre au reste de la phrase. Si la voix devient terne, réduis Depth ou Mix.
+5. **Vérifie les attaques.** Si les consonnes perdent leur précision, augmente **Transient** ou allonge **Attack**. Si la correction reste audible sur la syllabe suivante, raccourcis **Release**.
+6. **Compare dans le mix.** Alterne entre le signal traité et le bypass du DAW à volume perçu comparable. Vérifie aussi une autre partie du morceau avant de sauvegarder.
 
-Le graphe est une estimation à 64 points des niveaux et réductions des canaux actifs. Il ne mesure pas directement la sortie. La protection tonale reste expérimentale sur les accords. Comparer à niveau égal et vérifier le rendu sur vos sources avant tout usage en production.
+Le graphique estime le spectre traité en turquoise et la réduction en rouge. Il affiche 64 points et ne mesure pas directement le niveau de sortie. **Help** ouvre une fiche en anglais pendant que le son continue. **Back to Controls** ramène aux réglages.
 
-## Développement
+## 3. Comprendre les commandes
 
-Le sous-module JUCE est fixé à la version 8.0.6. Pour récupérer le projet complet avec Git, utiliser la commande suivante.
+Le moteur analyse le son avec deux tailles de fenêtre, 2 048 et 512 échantillons. Il compare chaque zone du spectre aux fréquences voisines, suit la persistance des pics et atténue moins les graves pour préserver les fondamentales. La latence déclarée est de **2 048 échantillons**, soit environ **42,7 ms à 48 kHz**. Pour une prise en direct, vérifie le confort du retour casque.
+
+| Commande | Effet quand tu augmentes la valeur |
+| --- | --- |
+| Depth | Renforce la réduction des résonances détectées. |
+| Threshold | Rend la détection plus sélective. Les petits pics passent davantage. |
+| Attack | Ralentit l’entrée en action de la correction. |
+| Release | Prolonge le retour au niveau initial. |
+| Harmonics | Protège davantage les harmoniques de la fondamentale estimée. Vérifie le résultat sur les accords complexes. |
+| Transient | Préserve davantage les attaques brèves, par exemple le début d’un coup de caisse claire. |
+| Presence | Concentre la détection autour de 3,4 kHz et réduit sa sensibilité ailleurs. |
+| Mix | Augmente la proportion du signal traité. |
+| Reference | Protège davantage les pics récurrents du profil appris avec Learn. |
+
+## 4. Choisir le mode de traitement
+
+| Mode | Utilisation |
+| --- | --- |
+| **Stereo** | Réglage initial. À 100 % de **Stereo Link**, la plus forte correction détectée à chaque fréquence s’applique aux deux canaux. À 0 %, ils sont indépendants. |
+| **Dual Mono** | Traite gauche et droite séparément. Équivaut à Stereo à 0 % sans modifier la valeur mémorisée du lien. |
+| **Mid/Side** | **Mid** règle la correction sur la somme gauche/droite et **Side** sur la différence. Réduis Side si l’ambiance paraît trop étroite. |
+| **Mono** | Calcule la moyenne gauche/droite et la renvoie sur les deux sorties. Sur une piste mono, ce mode est automatique. |
+
+**Attention en mode Mono** — la sommation reste active même à 0 % de Mix. Des sons en opposition de phase peuvent disparaître. Utilise le bypass du DAW pour retrouver la stéréo d’origine.
+
+## 5. Parcourir et sauvegarder les presets
+
+![Bibliothèque des 18 presets et commandes de sauvegarde](Presets.png)
+
+Clique sur le **nom du preset** pour ouvrir les 18 réglages d’usine. Les deux flèches parcourent en boucle **Default**, les presets d’usine, puis les presets personnels triés par nom. Un astérisque indique une modification. Les anciens projets sans nom enregistré affichent **Custom**.
+
+| Source | Point de départ | À écouter |
+| --- | --- | --- |
+| Voix | Lead Vocal | Les voyelles restent-elles naturelles ? |
+| Guitare | Electric Bite | Le médiator garde-t-il son attaque ? |
+| Basse | Fingerstyle | Les notes conservent-elles leur corps ? |
+| Batterie | Snare Ring | La résonance diminue-t-elle sans affaiblir la frappe ? |
+| Mix | Mix Bus | La voix reste-t-elle en place dans le refrain ? |
+| Mastering | Transparent Master | À niveau égal, les détails et la largeur sont-ils préservés ? |
+
+1. Avant de changer de preset, désactive **Learn** et **Delta** si tu veux retrouver une écoute normale au prochain chargement.
+2. Clique sur le nom du preset, saisis un nom dans **Save Current Settings** puis clique sur **Save As**. Pour écraser un preset existant, confirme avec **Replace**.
+3. Recharge-le depuis **User Presets**. Les versions AU et VST3 partagent les fichiers `.gf52` dans `~/Library/Audio/Presets/Geranium/Geranium Frequency 52/`.
+
+## 6. Protéger le timbre d’une référence avec Learn
+
+1. Choisis ton mode et ton preset avant la capture. Pour repartir sans profil, ouvre une nouvelle instance.
+2. Fais passer dans cette instance un extrait représentatif du timbre à conserver. Active **Learn** pendant 5 à 10 secondes, puis désactive-le.
+3. Reviens au passage à traiter. Commence avec **Reference** à 0 %, puis augmente progressivement sa valeur. Les pics récurrents appris seront moins atténués. Vérifie avec **Delta**.
+4. Sauvegarde le preset pour conserver le profil. Garde la même fréquence d’échantillonnage et le même mode pour le réutiliser.
+
+Une nouvelle capture actualise progressivement le profil existant. Les presets d’usine désactivent Learn et Delta et mettent Reference à zéro sans effacer le profil.
+
+## 7. Compiler et tester depuis les sources
+
+Le projet utilise CMake 3.31, Apple Clang et JUCE 8.0.6. Clone avec les sous-modules pour récupérer JUCE à la révision utilisée par le plugin.
 
 ```sh
-git clone --recurse-submodules https://github.com/CedricLawde/Geranium-Frequency-52.git
+git clone --recurse-submodules --branch v0.3.1 https://github.com/CedricLawde/Geranium-Frequency-52.git
 cd Geranium-Frequency-52
+sh build.sh
+build/Check
 ```
 
-Dans un dépôt déjà cloné, lancer `git submodule update --init`.
+Dans un dépôt déjà cloné, lance `git submodule update --init`. Les binaires se trouvent dans `build/GF52_artefacts/Release/`. Les tests de routage couvrent 44,1, 48 et 96 kHz. Pour tester un WAV stéréo sans modifier l’original, lance `sh compare.sh /chemin/absolu/morceau.wav`. La mesure `tone` utilise une sinusoïde à 3 173 Hz ajoutée en mémoire.
 
-JUCE 8.0.6 dans JUCE/, CMake 3.31 et Apple Clang. Depuis la racine, lancer `sh build.sh` puis `build/Check`. Les fichiers sont dans `build/GF52_artefacts/Release`. Vérifier les conditions de licence de JUCE avant distribution.
-
-Les tests de routage couvrent 44,1, 48 et 96 kHz. Pour mesurer des passages de fichiers WAV stéréo, utiliser `sh compare.sh /chemin/absolu/morceau.wav`. La mesure tone utilise une sinusoïde à 3 173 Hz ajoutée en mémoire. Les fichiers sources restent inchangés.
-
-## Aide intégrée
-
-HELP remplace les réglages par un guide en anglais. ABOUT indique la version, le format chargé et la latence. BACK TO CONTROLS ramène aux réglages. Le traitement continue pendant la consultation, y compris Learn si cette fonction est active.
-
-## Presets
-
-Dans PRESETS, cliquer sur un des 18 réglages d’usine pour l’appliquer et revenir au traitement. Default restaure les paramètres de départ. Les réglages d’usine désactivent Learn et Delta et mettent Reference à zéro. Ils conservent le profil appris en mémoire.
-
-Pour enregistrer un son, saisir son nom dans Save Current Settings puis cliquer sur Save As. Pour remplacer un son existant, saisir le même nom et confirmer avec Replace. Pour recharger un son, le sélectionner dans User Presets. Les fichiers .gf52 sont communs aux deux formats et enregistrés dans ~/Library/Audio/Presets/Geranium/Geranium Frequency 52/. Ils mémorisent les réglages, le profil appris et les états Learn et Delta. Désactiver ces deux boutons avant de sauvegarder pour retrouver une écoute normale. Utiliser la même fréquence d’échantillonnage pour les profils appris.
-
-## Navigation rapide
-
-Le nom du preset en haut de la fenêtre ouvre la bibliothèque. Les flèches parcourent Default, les 18 sons d’usine et les presets personnels triés par nom, puis reviennent au début. Un astérisque indique un changement de réglage. Sauvegarder ces modifications avant de changer de son pour les conserver. Le nom est enregistré dans la session. Les anciennes sessions sans nom de preset affichent Custom.
+Vérifie les conditions de licence de JUCE avant toute redistribution.
