@@ -1,0 +1,9 @@
+.buildtools/
+build/
+*.log
+.DS_Store
+*.wav
+*.zip
+Plugins/
+release/
+img/
