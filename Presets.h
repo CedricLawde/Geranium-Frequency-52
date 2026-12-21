@@ -28,8 +28,13 @@ constexpr Sound factory[][3]={
      {"Dynamic Master",2.2,8,38,220,.85,1,.55,.78,1}}
 };
 inline File folder(){
+   #if JUCE_WINDOWS
+    return File::getSpecialLocation(File::userApplicationDataDirectory)
+        .getChildFile("Geranium/Geranium Frequency 52/Presets");
+   #else
     return File::getSpecialLocation(File::userHomeDirectory)
         .getChildFile("Library/Audio/Presets/Geranium/Geranium Frequency 52");
+   #endif
 }
 inline void apply(AudioProcessor& p,const Sound* sound){
     auto& params=p.getParameters();

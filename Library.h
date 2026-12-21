@@ -61,8 +61,15 @@ struct Library : Component {
             if(!active.user && active.name==sound.name)index=bank.size();
             bank.add(&sound);
         }
+        auto presetKey=[](String value){
+           #if JUCE_MAC || JUCE_IOS
+            return value.convertToPrecomposedUnicode();
+           #else
+            return value;
+           #endif
+        };
         if(active.user)for(int i=0;i<files.size();++i)
-            if(files[i].getFileNameWithoutExtension().convertToPrecomposedUnicode()==active.name.convertToPrecomposedUnicode())
+            if(presetKey(files[i].getFileNameWithoutExtension())==presetKey(active.name))
                 index=bank.size()+i;
         int total=bank.size()+files.size();
         for(int attempt=0;attempt<total;++attempt){

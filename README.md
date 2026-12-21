@@ -6,6 +6,8 @@ Geranium Frequency 52 atténue les résonances qui ressortent du spectre d’une
 
 ![Interface de Geranium Frequency 52 avec le preset Lead Vocal](Geranium.png)
 
+**Windows x64 (VST3)** · [Télécharger le plugin](https://github.com/CedricLawde/Geranium-Frequency-52/releases/download/v0.3.1/Geranium-Frequency-52-0.3.1-VST3-Windows-x64.zip) · [Installation et compilation Windows](WINDOWS.md)
+
 ## 1. Installer le plugin
 
 1. Choisis le format pris en charge par ton logiciel audio (DAW). Pour Logic Pro, choisis **AU**. Si ton DAW accepte les deux formats, un seul suffit.

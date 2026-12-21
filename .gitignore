@@ -1,5 +1,6 @@
 .buildtools/
 build/
+build-windows/
 *.log
 .DS_Store
 *.wav
