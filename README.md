@@ -35,7 +35,7 @@ Le graphique estime le spectre traité en turquoise et la réduction en rouge. I
 
 ## 3. Comprendre les commandes
 
-Le moteur analyse le son avec deux tailles de fenêtre, 2 048 et 512 échantillons. Il compare chaque zone du spectre aux fréquences voisines, suit la persistance des pics et atténue moins les graves pour préserver les fondamentales. La latence déclarée est de **2 048 échantillons**, soit environ **42,7 ms à 48 kHz**. Pour une prise en direct, vérifie le confort du retour casque.
+Le moteur analyse le son avec deux tailles de fenêtre, 2 048 et 512 échantillons. Il compare chaque zone du spectre aux fréquences voisines, suit la persistance des pics et atténue moins les graves pour préserver les fondamentales. La latence déclarée est de **2 048 échantillons**, soit environ **42,7 ms à 48 kHz**.
 
 | Commande | Effet quand tu augmentes la valeur |
 | --- | --- |
