@@ -20,7 +20,7 @@ Geranium Frequency 52 atténue les résonances qui ressortent du spectre d’une
 | VST3 | `Geranium Frequency 52.vst3` | `~/Library/Audio/Plug-Ins/VST3/` |
 | Audio Unit | `Geranium Frequency 52.component` | `~/Library/Audio/Plug-Ins/Components/` |
 
-Les deux formats utilisent le même moteur. Les binaires sont signés localement et non notariés par Apple. macOS peut en bloquer le chargement. Les liens de téléchargement nécessitent un compte ayant accès au dépôt privé.
+Les deux formats utilisent le même moteur. Les binaires sont signés localement et non notariés par Apple. macOS peut en bloquer le chargement.
 
 ## 2. Régler une voix pas à pas
 

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-en="Geranium Frequency 52, resonance suppression plugin">Geranium Frequency 52, plugin de réduction des résonances</title>
+  <meta name="description" content="Geranium Frequency 52 atténue les résonances d’une voix, d’un instrument ou d’un mix. Plugin VST3 et Audio Unit pour Mac Apple Silicon, VST3 pour Windows." data-en-content="Geranium Frequency 52 tames resonances in a voice, an instrument or a mix. VST3 and Audio Unit plugin for Apple Silicon Macs, VST3 for Windows.">
+  <meta name="theme-color" content="#f4c4cf">
+  <meta property="og:title" content="Geranium Frequency 52">
+  <meta property="og:description" content="Retire ce qui siffle. Garde ce qui chante. Un plugin qui atténue les résonances d’une voix, d’un instrument ou d’un mix." data-en-content="Cut what rings. Keep what sings. A plugin that tames resonances in a voice, an instrument or a mix.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:locale:alternate" content="en_GB">
+  <meta property="og:image" content="images/interface.png">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&family=Schibsted+Grotesk:wght@400..900&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="saut" href="#contenu" data-en="Skip to content">Aller au contenu</a>
+  <div class="accueil">
+    <header class="entete">
+      <a class="marque" href="#">Geranium Frequency 52</a>
+      <nav aria-label="Navigation principale" data-en-aria-label="Main navigation">
+        <ul>
+          <li><a href="#interface">Interface</a></li>
+          <li><a href="#voix" data-en="First steps">Premiers réglages</a></li>
+          <li><a href="#presets">Presets</a></li>
+          <li><a href="#installer" data-en="Install">Installer</a></li>
+        </ul>
+      </nav>
+      <div class="langues" role="group" aria-label="Language / Langue">
+        <button type="button" lang="en" data-lang="en" aria-label="English" aria-pressed="false">EN</button>
+        <button type="button" lang="fr" data-lang="fr" aria-label="Français" aria-pressed="true">FR</button>
+      </div>
+    </header>
+    <main id="contenu" class="intro">
+      <h1><span class="serre" data-en="Cut what rings.">Retire ce qui siffle.</span> <span class="large" data-en="Keep what sings.">Garde ce qui chante.</span></h1>
+      <div class="chapeau">
+        <p data-en="Geranium Frequency 52 is a plugin for Mac and Windows. It finds the resonances that stick out of a voice, an instrument or a mix, turns them down, then lets go when they fade.">Geranium Frequency 52 est un plugin pour Mac et Windows. Il repère les résonances qui ressortent d’une voix, d’un instrument ou d’un mix, les atténue, puis relâche quand elles disparaissent.</p>
+        <a class="bouton" href="#installer" data-en="Download the plugin">Télécharger le plugin</a>
+      </div>
+    </main>
+    <div class="spectre"><canvas id="spectre" role="img" aria-label="Spectre de la boucle, des graves aux aigus. La partie retirée par le plugin apparaît en rouge." data-en-aria-label="Spectrum of the loop, from lows to highs. The part removed by the plugin is shown in red."></canvas></div>
+    <section class="lecteur" aria-label="Démo audio" data-en-aria-label="Audio demo">
+      <button class="lire" id="lire" type="button" aria-pressed="false"><i aria-hidden="true"></i><b data-en="Listen">Écouter</b></button>
+      <div class="choix">
+        <fieldset><legend class="sr" data-en="Version playing">Version écoutée</legend>
+          <label><input type="radio" name="ecoute" value="original"><span>Original</span></label>
+          <label><input type="radio" name="ecoute" value="traite" checked><span data-en="Processed">Traité</span></label>
+          <label><input type="radio" name="ecoute" value="delta"><span>Delta</span></label>
+        </fieldset>
+        <fieldset><legend class="sr" data-en="Loop">Boucle</legend>
+          <label><input type="radio" name="son" value="guitare" checked><span data-en="Guitar">Guitare</span></label>
+          <label><input type="radio" name="son" value="batterie"><span data-en="Drums">Batterie</span></label>
+        </fieldset>
+      </div>
+      <p class="etat" id="etat" aria-live="polite"></p>
+      <p class="note" data-en="Synthesised loops with a resonance added on purpose, processed by version 0.3.1. Both the sound and the graph come from the plugin.">Boucles de synthèse, avec une résonance ajoutée exprès, traitées par la version 0.3.1. Le son et le graphique viennent du plugin.</p>
+    </section>
+  </div>
+
+  <section class="interface" id="interface">
+    <h2 data-en="Everything on one screen">Tout tient sur un écran</h2>
+    <div class="texte"><p data-en="Teal shows the processed spectrum. Red shows what is removed. Pick a control to see where it is and what it changes.">En turquoise, le spectre traité. En rouge, ce qui est retiré. Choisis une commande pour voir où elle se trouve et ce qu’elle change.</p></div>
+    <figure class="ecran">
+      <img src="images/interface.png" width="1960" height="880" alt="Interface du plugin avec le preset Electric Bite : le spectre à gauche, huit potentiomètres au centre, les curseurs Stereo Link et Mix à droite." data-en-alt="Plugin interface with the Electric Bite preset: spectrum on the left, eight knobs in the centre, Stereo Link and Mix sliders on the right.">
+      <div class="repere" hidden></div>
+    </figure>
+    <div class="fiche">
+      <div class="commandes" role="group" aria-label="Commandes du plugin" data-en-aria-label="Plugin controls"></div>
+      <div class="detail" aria-live="polite"><h3></h3><p></p></div>
+    </div>
+  </section>
+
+  <section class="section claire" id="voix">
+    <h2 data-en="Set up a vocal in six steps">Régler une voix en six étapes</h2>
+    <ol class="etapes">
+      <li><h3 data-en="Find the problem spot">Trouve le passage gênant</h3><p data-en="Loop a few seconds with one harsh syllable and one softer phrase. Insert the plugin on the track.">Mets en boucle quelques secondes avec une syllabe agressive et une phrase plus douce. Insère le plugin sur la piste.</p></li>
+      <li><h3 data-en="Start from a preset">Pars d’un preset</h3><p data-en="Click the preset name, then Lead Vocal. On a stereo track, keep Stereo Link at 100%.">Clique sur le nom du preset, puis sur Lead Vocal. Sur une piste stéréo, garde Stereo Link à 100 %.</p></li>
+      <li><h3 data-en="Hear what goes away">Écoute ce qui disparaît</h3><p data-en="Turn on Delta. If you can make out the whole melody, raise Threshold to target only the strongest peaks.">Active Delta. Si tu reconnais toute la mélodie, relève Threshold pour ne viser que les pics les plus marqués.</p></li>
+      <li><h3 data-en="Set the amount">Dose la correction</h3><p data-en="Turn off Delta and raise Depth until the syllable sits in the phrase. If the voice turns dull, lower Depth or Mix.">Désactive Delta et augmente Depth jusqu’à ce que la syllabe s’intègre à la phrase. Si la voix devient terne, réduis Depth ou Mix.</p></li>
+      <li><h3 data-en="Check the attacks">Vérifie les attaques</h3><p data-en="If consonants lose their definition, raise Transient or lengthen Attack.">Si les consonnes perdent leur précision, augmente Transient ou allonge Attack.</p></li>
+      <li><h3 data-en="Compare in the mix">Compare dans le mix</h3><p data-en="Switch to your DAW’s bypass and back at a similar perceived volume. Listen to another section too before you save.">Alterne avec le bypass de ton logiciel à volume perçu comparable. Écoute aussi un autre passage avant de sauvegarder.</p></li>
+    </ol>
+  </section>
+
+  <section class="section" id="presets">
+    <h2 data-en="18 presets, from vocal take to master">18 presets, de la prise de voix au master</h2>
+    <div class="texte"><p data-en="The red bar shows the Depth value, so how strong the correction is. You can save your own settings alongside, and the files work on both Mac and PC.">La barre rouge indique la valeur de Depth, donc la force de la correction. Tes propres réglages se sauvegardent à côté, et les fichiers passent d’un Mac à un PC.</p></div>
+      <table>
+        <thead><tr><th scope="col">Source</th><th scope="col" colspan="3">Presets</th><th scope="col" data-en="Listen for">À vérifier à l’oreille</th></tr></thead>
+        <tbody>
+          <tr><th scope="row" data-en="Vocals">Voix</th><td>Lead Vocal<span class="dose" style="--d:5">5 dB</span></td><td>Soft Sibilants<span class="dose" style="--d:7">7 dB</span></td><td>Backing Vocals<span class="dose" style="--d:4">4 dB</span></td><td data-en="Do the vowels still sound natural?">Les voyelles restent-elles naturelles ?</td></tr>
+          <tr><th scope="row" data-en="Guitar">Guitare</th><td>Acoustic Strings<span class="dose" style="--d:4">4 dB</span></td><td>Electric Bite<span class="dose" style="--d:7">7 dB</span></td><td>Wide Rhythm<span class="dose" style="--d:5">5 dB</span></td><td data-en="Does the pick keep its attack?">Le médiator garde-t-il son attaque ?</td></tr>
+          <tr><th scope="row" data-en="Bass">Basse</th><td>Fingerstyle<span class="dose" style="--d:5">5 dB</span></td><td>Slap Control<span class="dose" style="--d:7">7 dB</span></td><td>Driven Bass<span class="dose" style="--d:8">8 dB</span></td><td data-en="Do the notes keep their body?">Les notes conservent-elles leur corps ?</td></tr>
+          <tr><th scope="row" data-en="Drums">Batterie</th><td>Snare Ring<span class="dose" style="--d:8">8 dB</span></td><td>Smooth Overheads<span class="dose" style="--d:5">5 dB</span></td><td>Drum Bus<span class="dose" style="--d:4">4 dB</span></td><td data-en="Does the ring drop without weakening the hit?">La résonance diminue-t-elle sans affaiblir la frappe ?</td></tr>
+          <tr><th scope="row">Mix</th><td>Mix Bus<span class="dose" style="--d:3">3 dB</span></td><td>Dense Arrangement<span class="dose" style="--d:4">4 dB</span></td><td>Gentle Glue<span class="dose" style="--d:2.5" data-en="2.5 dB">2,5 dB</span></td><td data-en="Does the vocal hold its place in the chorus?">La voix reste-t-elle en place dans le refrain ?</td></tr>
+          <tr><th scope="row">Mastering</th><td>Transparent Master<span class="dose" style="--d:1.8" data-en="1.8 dB">1,8 dB</span></td><td>Bright Master<span class="dose" style="--d:2.8" data-en="2.8 dB">2,8 dB</span></td><td>Dynamic Master<span class="dose" style="--d:2.2" data-en="2.2 dB">2,2 dB</span></td><td data-en="At matched level, are detail and width preserved?">À niveau égal, les détails et la largeur sont-ils préservés ?</td></tr>
+        </tbody>
+      </table>
+  </section>
+
+  <section class="section claire">
+    <div class="duo">
+      <div>
+        <h2 data-en="Four ways to handle stereo">Quatre façons de traiter la stéréo</h2>
+        <dl class="modes">
+          <dt>Stereo</dt><dd data-en="The starting point. Stereo Link sets whether both channels share the same correction.">Le réglage de départ. Stereo Link détermine si les deux canaux partagent la même correction.</dd>
+          <dt>Dual Mono</dt><dd data-en="Left and right are processed separately.">Gauche et droite sont traitées séparément.</dd>
+          <dt>Mid/Side</dt><dd data-en="The centre and the sides each have their own amount. Lower Side if the ambience feels too narrow.">Le centre et les côtés ont chacun leur dosage. Réduis Side si l’ambiance paraît trop étroite.</dd>
+          <dt>Mono</dt><dd data-en="Both channels are summed, even at 0% Mix. On a mono track, this mode is automatic.">Les deux canaux sont additionnés, même à 0 % de Mix. Sur une piste mono, ce mode est automatique.</dd>
+        </dl>
+      </div>
+      <div>
+        <h2 data-en="Teach it the tone to keep">Apprends-lui le timbre à garder</h2>
+        <div class="texte">
+          <p data-en="Some peaks are part of the sound. Play a representative excerpt through the plugin and turn on Learn for 5 to 10 seconds, then turn it off.">Certains pics font partie du son. Fais passer un extrait représentatif dans le plugin et active Learn pendant 5 à 10 secondes, puis désactive‑le.</p>
+          <p data-en="Go back to the section you want to treat and raise Reference from 0%. The learned peaks are cut less and less. Use Delta to check.">Reviens au passage à traiter et monte Reference depuis 0 %. Les pics appris sont de moins en moins atténués. Delta te permet de vérifier.</p>
+          <p data-en="Save a preset to keep the profile. Reuse it with the same mode and the same sample rate.">Sauvegarde un preset pour conserver le profil. Réutilise-le avec le même mode et la même fréquence d’échantillonnage.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section installer" id="installer">
+    <h2 data-en="Install version 0.3.1">Installer la version 0.3.1</h2>
+    <div class="texte"><p data-en="Unzip the archive, copy the whole plugin to the folder shown, then restart your DAW. It appears under Geranium.">Décompresse l’archive, copie le plugin entier dans le dossier indiqué, puis relance ton logiciel audio. Il apparaît sous Geranium.</p></div>
+    <div class="formats">
+      <div><h3>Mac, Audio Unit</h3><p data-en="For Logic Pro and other AU hosts. Apple Silicon.">Pour Logic Pro et les logiciels compatibles AU. Apple Silicon.</p>
+        <a class="bouton" href="https://github.com/CedricLawde/Geranium-Frequency-52/releases/download/v0.3.1/Geranium-Frequency-52-0.3.1-AU-macOS.zip" data-en="Download the AU for Mac">Télécharger l’AU pour Mac</a>
+        <p class="chemin"><code>~/Library/Audio/Plug-Ins/Components/</code><button class="copier" type="button" data-en="Copy path">Copier le chemin</button></p></div>
+      <div><h3>Mac, VST3</h3><p data-en="For VST3 hosts. Apple Silicon.">Pour les logiciels compatibles VST3. Apple Silicon.</p>
+        <a class="bouton" href="https://github.com/CedricLawde/Geranium-Frequency-52/releases/download/v0.3.1/Geranium-Frequency-52-0.3.1-VST3-macOS.zip" data-en="Download the VST3 for Mac">Télécharger le VST3 pour Mac</a>
+        <p class="chemin"><code>~/Library/Audio/Plug-Ins/VST3/</code><button class="copier" type="button" data-en="Copy path">Copier le chemin</button></p></div>
+      <div><h3>Windows, VST3</h3><p data-en="For 64-bit VST3 hosts. Windows x64.">Pour les logiciels 64 bits compatibles VST3. Windows x64.</p>
+        <a class="bouton" href="https://github.com/CedricLawde/Geranium-Frequency-52/releases/download/v0.3.1/Geranium-Frequency-52-0.3.1-VST3-Windows-x64.zip" data-en="Download the VST3 for Windows">Télécharger le VST3 pour Windows</a>
+        <p class="chemin"><code>C:\Program Files\Common Files\VST3\</code><button class="copier" type="button" data-en="Copy path">Copier le chemin</button></p></div>
+    </div>
+    <div class="ensuite">
+      <p><strong data-en="On Mac,">Sur Mac,</strong> <span data-en="press ⌘ ⇧ G in the Finder and paste the path. The plugin is not notarised by Apple, so macOS may block it from loading.">appuie sur ⌘ ⇧ G dans le Finder et colle le chemin. Le plugin n’est pas notarié par Apple : macOS peut en bloquer le chargement.</span></p>
+      <p><strong data-en="On Windows,">Sur Windows,</strong> <span data-en="the audio, preset and interface tests pass. Loading in a DAW has not been checked yet.">les tests audio, presets et interface sont validés. Le chargement dans un logiciel audio reste à vérifier.</span></p>
+      <p><strong data-en="Latency:">Latence :</strong> <span data-en="2,048 samples, about 42.7 ms at 48 kHz. For live tracking, check that your headphone monitoring still feels comfortable.">2 048 échantillons, soit environ 42,7 ms à 48 kHz. Pour une prise en direct, vérifie le confort du retour casque.</span></p>
+    </div>
+  </section>
+
+  <footer>
+    <p>Geranium Frequency 52</p>
+    <p>© 2026 <a href="https://www.geraniumproduction.be/">Geranium Production</a></p>
+    <a href="https://github.com/CedricLawde/Geranium-Frequency-52" data-en="Source code on GitHub">Code source sur GitHub</a>
+    <a href="https://github.com/CedricLawde/Geranium-Frequency-52/blob/main/README.md" data-en="Full guide (in French)">Guide complet</a>
+    <a href="https://github.com/CedricLawde/Geranium-Frequency-52/releases" data-en="All versions">Toutes les versions</a>
+    <p class="legal" data-en="Built with JUCE. VST is a trademark of Steinberg Media Technologies GmbH. Audio Unit, Logic Pro and Mac are trademarks of Apple Inc.">Développé avec JUCE. VST est une marque de Steinberg Media Technologies GmbH. Audio Unit, Logic Pro et Mac sont des marques d’Apple Inc.</p>
+  </footer>
+  <script src="audio/spectres.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
