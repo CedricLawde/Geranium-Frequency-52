@@ -101,4 +101,10 @@ build/Check
 
 Dans un dépôt déjà cloné, lance `git submodule update --init`. Les binaires se trouvent dans `build/GF52_artefacts/Release/`. Les tests de routage couvrent 44,1, 48 et 96 kHz. Pour tester un WAV stéréo sans modifier l’original, lance `sh compare.sh /chemin/absolu/morceau.wav`. La mesure `tone` utilise une sinusoïde à 3 173 Hz ajoutée en mémoire.
 
-Vérifie les conditions de licence de JUCE avant toute redistribution.
+## 8. Licence
+
+Copyright © 2026 Geranium Production. Geranium Frequency 52 est distribué sous [licence publique générale GNU Affero, version 3](LICENSE) (AGPLv3), sans aucune garantie.
+
+Tu peux utiliser, modifier et redistribuer le plugin. Si tu en distribues une copie ou une version modifiée, fournis aussi son code source sous la même licence.
+
+Le plugin utilise [JUCE](https://github.com/juce-framework/JUCE) sous AGPLv3 et le SDK VST3 de Steinberg sous GPLv3. Leurs auteurs conservent leurs droits.

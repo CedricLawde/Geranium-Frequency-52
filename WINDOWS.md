@@ -38,4 +38,4 @@ Pour compiler, tester et créer un ZIP :
 powershell -NoProfile -ExecutionPolicy Bypass -File .\package.ps1
 ```
 
-Les conditions de licence JUCE s'appliquent à toute redistribution.
+Le plugin est distribué sous [licence AGPLv3](LICENSE). Toute redistribution doit en respecter les conditions.
