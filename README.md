@@ -4,6 +4,8 @@ Geranium Frequency 52 atténue les résonances qui ressortent du spectre d’une
 
 **Mac Apple Silicon** · [Télécharger le VST3](https://github.com/CedricLawde/Geranium-Frequency-52/releases/download/v0.3.1/Geranium-Frequency-52-0.3.1-VST3-macOS.zip) · [Télécharger l’Audio Unit](https://github.com/CedricLawde/Geranium-Frequency-52/releases/download/v0.3.1/Geranium-Frequency-52-0.3.1-AU-macOS.zip) · [Voir la release](https://github.com/CedricLawde/Geranium-Frequency-52/releases/tag/v0.3.1)
 
+**[Voir le site et écouter la démo](https://cedriclawde.github.io/Geranium-Frequency-52/)** (français et anglais)
+
 ![Interface de Geranium Frequency 52 avec le preset Lead Vocal](Geranium.png)
 
 **Windows x64 (VST3)** · [Télécharger le plugin](https://github.com/CedricLawde/Geranium-Frequency-52/releases/download/v0.3.1/Geranium-Frequency-52-0.3.1-VST3-Windows-x64.zip) · [Installation et compilation Windows](WINDOWS.md)
